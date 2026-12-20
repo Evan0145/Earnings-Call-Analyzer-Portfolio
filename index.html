@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>法說會分析器 · Earnings Call Analyzer | Evan0145</title>
+  <meta name="description" content="試聽三段法說會，分辨歷史業績和未來展望。從逐句證據、分析實測到股價相對大盤的反應。">
+  <meta name="theme-color" content="#f6f8fd">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="clips.js" defer></script>
+  <script src="portfolio.js?v=playback-4" defer></script>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <a class="brand" href="#listen">
+   <svg aria-hidden="true" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"><path d="M4 17v6m8-13v20m8-25v30m8-20v10m8-17v24m8-15v6"/></svg>
+   Earnings Call Analyzer
+  </a>
+  <nav aria-label="作品導覽">
+   <a href="#demo">操作影片</a><a href="#results">分析實測</a><a href="#market">市場反應</a><a href="#design">技術設計</a>
+  </nav>
+  <a class="cta" href="https://evan0145.github.io/Earnings-Call-Analyzer-Demo/" target="_blank" rel="noopener">體驗系統 <span aria-hidden="true">↗</span></a>
+ </div>
+</header>
+<main>
+ <section id="listen">
+  <div class="wrap listenIntro">
+   <h1>法說會裡，<span>哪一句算展望？</span></h1>
+   <p id="listenHint">同一位主管，三段話，只有兩段會計分。點選波形，聽聽差別。</p>
+  </div>
+  <div class="waveStage">
+   <div class="wrap">
+    <div class="trackMeta"><span>澄嶼科技　2025 Q4</span><span>虛構案例 · 合成語音</span></div>
+    <div id="waves" role="group" aria-label="選擇並播放一段合成語音">
+     <button aria-pressed="false"><span class="wave"></span><span class="trackName">本季實績</span></button>
+     <button aria-pressed="true"><span class="wave"></span><span class="trackName">下季展望</span></button>
+     <button aria-pressed="false"><span class="wave"></span><span class="trackName">成本風險</span></button>
+    </div>
+   </div>
+  </div>
+  <div class="wrap">
+   <div class="quoteBox">
+    <button id="listenButton" aria-label="播放選取的語音" aria-pressed="false">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path class="triangle" d="M8 4L24 14L8 24Z"/><path class="pause" d="M7 5h5v18H7zM16 5h5v18h-5z"/></svg>
+    </button>
+    <div aria-live="polite" class="sentence">
+     <blockquote id="quote"></blockquote>
+     <p id="reason"></p>
+    </div>
+    <output id="tone"></output>
+    <div class="seek"><time id="elapsed">0:00</time><input type="range" step=".01" min="0" value="0" aria-label="試聽位置" id="seek"><time id="duration"></time></div>
+   </div>
+   <audio id="sample" preload="metadata"></audio>
+   <a href="#demo" class="more">觀看 57 秒操作影片 <span aria-hidden="true">↓</span></a>
+  </div>
+ </section>
+
+ <section id="demo" class="dark">
+  <div class="wrap">
+   <div class="sectionHead">
+    <h2>從摘要，回到原句。</h2>
+    <p>點下時間，看看分析師問了什麼，主管又是怎麼回答的。</p>
+   </div>
+   <div class="cinema">
+    <video id="tour" controls playsinline preload="auto" width="1440" height="810" poster="poster.png" src="tour.mp4" aria-label="分析器操作影片，繁中字幕">
+     <a href="tour.mp4">觀看操作影片</a>
+    </video>
+    <div class="filmTools">
+     <button class="play" id="play" aria-controls="tour">▶　播放影片</button>
+     <div class="chapters" role="group" aria-label="播放章節">
+      <button data-time="6"><time>00:06</time>回聽營收展望</button>
+      <button data-time="12.75"><time>00:13</time>找出回答前的停頓</button>
+      <button data-time="31.17"><time>00:31</time>比較兩季語氣</button>
+      <button data-time="36.5"><time>00:37</time>搜尋歷次法說會</button>
+      <button data-time="43.25"><time>00:43</time>核對市場反應</button>
+     </div>
+     <button id="expand" aria-controls="tour" aria-pressed="false">⛶　放大檢視</button>
+    </div>
+   </div>
+   <p id="videoStatus" role="status"></p>
+   <p class="credit">影片使用虛構公司、預設分析與模擬行情，含合成旁白及繁中字幕。</p>
+  </div>
+ </section>
+
+ <section id="results" class="wrap study">
+  <div class="sectionHead">
+    <h2>七場錄音，<span>重新判讀一次。</span></h2>
+    <p>用三家公司的 2,938 句真實逐字稿，比對複核前後的結果。固定原文、時間和聲音分群，讓差異可以逐句追查。</p>
+  </div>
+  <div class="resultsBody">
+   <div id="metrics" class="choices" role="group" aria-label="選擇分析指標">
+    <button aria-pressed="true">摘要覆蓋</button><button aria-pressed="false">營收展望</button><button aria-pressed="false">角色辨識</button><button aria-pressed="false">問答等待</button>
+   </div>
+   <div id="bars" aria-live="polite"></div>
+  </div>
+  <details><summary>這些數字能說明什麼？</summary>
+   <p>七場實測不含試聽區的虛構案例。每場查核營收展望、毛利率、資本支出及風險，毛利率欄可能包含明示回顧。調整與驗證使用同一批資料，沒有獨立人工真值。摘要格數增加，代表更多內容能回聽核對，無法推算辨識準確率。</p>
+  </details>
+ </section>
+
+ <section id="market">
+  <div class="wrap">
+   <div class="sectionHead">
+    <h2>少一筆資料，<span>方向就反了？</span></h2>
+    <p>七場錄音中，只有兩家公司、四組可比的語氣季差。試著在 1 日圖中移除 D，看看「語氣愈樂觀，報酬愈好」這個說法有多不穩定。</p>
+   </div>
+   <div class="experiment">
+    <div class="chart">
+     <div class="chartHeader">
+      <h3 id="chartTitle">異常報酬（%）</h3>
+      <div id="windows" class="choices" role="group" aria-label="選擇事件窗口">
+        <button aria-pressed="true">1 日</button><button aria-pressed="false">3 日</button><button aria-pressed="false">5 日</button>
+      </div>
+     </div>
+     <div id="plot" role="group" aria-label="點選或用鍵盤選擇要排除的案例"></div>
+     <div class="axis">展望語氣季差</div>
+    </div>
+    <div class="readout" aria-live="polite">
+     <div class="readHead">相關係數 r <button id="restore" disabled>還原</button></div>
+     <div id="corr"></div><p id="point"></p>
+    </div>
+   </div>
+   <details><summary>四個案例是怎麼計算的？</summary>
+    <p>每個點都是一組去識別的實測資料。橫軸為同公司本季與上季的管理層展望均分差，縱軸是累積異常報酬。盤後從次一交易日起算，盤中或盤前從當日起算。逐日加總個股簡單報酬減大盤報酬指數的變動率，除權息日採核實參考價。</p>
+    <p>點選一筆後，使用剩下三筆重新計算皮爾森相關係數。樣本很少，且同公司有重複觀測，不能據此推論因果或預測股價。</p>
+   </details>
+  </div>
+ </section>
+
+ <section id="design" class="wrap design">
+  <div>
+   <h2>讓每個結果<span>都能回頭查。</span></h2>
+   <p>從原始錄音到市場報酬，每一步都保留核對依據。</p>
+  </div>
+  <div class="steps">
+   <article><h3>保留原音與時間點</h3><p>FFmpeg 將音檔轉成單聲道 Opus，faster-whisper 取得詞級時間。摘要保留引文編號，方便逐句回聽。</p></article>
+   <article><h3>把業績和態度分開</h3><p>Qwen3 只對管理層展望計分。本次有 459 句符合條件。聲音活動偵測協助區分直接回答、主持人代問與無法計時的間隔。</p></article>
+   <article><h3>重跑失敗仍能讀舊稿</h3><p>Flask 將工作排入佇列。新稿和分析都成功後，才以同一筆 SQLite 交易封存並切換版本。重構前後比對 21 個 API 回應和 10 張資料表，內容一致。</p></article>
+   <article><h3>從收盤價重算事件報酬</h3><p>九場留存行情含兩段示範，各驗算五個窗口，共 45 筆。另向證交所重新查詢兩場，十個窗口數值一致。</p></article>
+  </div>
+ </section>
+ <section class="end">
+  <div class="wrap"><h2>換你來聽。</h2><a class="cta" href="https://evan0145.github.io/Earnings-Call-Analyzer-Demo/" target="_blank" rel="noopener">體驗完整操作　↗</a></div>
+ </section>
+</main>
+<footer class="wrap"><div>Evan0145　/　<a href="https://github.com/Evan0145">GitHub ↗</a>　/　<a href="https://evan0145.github.io/Regime-Faiss-Portfolio/">相似盤勢檢索 ↗</a></div>
+<span>302 項本機測試通過 · 核心程式與正式資料未公開</span></footer>
+</body>
+</html>
