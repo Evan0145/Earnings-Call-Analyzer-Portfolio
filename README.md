@@ -10,7 +10,7 @@
 
 ## Live Demo
 
-**[互動展示](https://evan0145.github.io/Earnings-Call-Analyzer-Portfolio/demo/)　·　[試聽三句法說會](https://evan0145.github.io/Earnings-Call-Analyzer-Portfolio/)　·　[57 秒操作影片](https://evan0145.github.io/Earnings-Call-Analyzer-Portfolio/#demo)**
+**[互動展示](https://evan0145.github.io/Earnings-Call-Analyzer-Portfolio/demo/) · [語音試聽](https://evan0145.github.io/Earnings-Call-Analyzer-Portfolio/) · [操作影片](https://evan0145.github.io/Earnings-Call-Analyzer-Portfolio/#demo)**
 
 [![澄嶼科技模擬法說會，營收展望與第 10 秒的逐字稿同步反白](assets/analysis.png)](https://evan0145.github.io/Earnings-Call-Analyzer-Portfolio/demo/?call=8&sentence=2)
 
@@ -48,12 +48,12 @@ flowchart TD
 
 ## Research Findings
 
-[三家公司、七場真實錄音的去識別實測](https://evan0145.github.io/Earnings-Call-Analyzer-Portfolio/#results)共 2,938 句，459 句符合展望計分條件。固定逐字稿和時間戳，調整角色辨識與展望複核後，新增的四格摘要都來自營收展望。
+[三家公司、七場真實錄音的去識別實測](https://evan0145.github.io/Earnings-Call-Analyzer-Portfolio/#results)共 2,938 句，459 句符合展望計分條件。每場查核四個摘要欄位，共 28 格。固定原稿和時間戳後，複核新增的四格內容都來自營收展望。
 
 | 指標 | 複核前 | 複核後 |
 | --- | ---: | ---: |
-| 摘要覆蓋率 | 71.4%<br>20/28 格 | **85.7%**<br>24/28 格 |
-| 營收展望覆蓋率 | 28.6%<br>2/7 場 | **85.7%**<br>6/7 場 |
+| 摘要覆蓋率 | 71.4%<br>20/28 | **85.7%**<br>24/28 |
+| 營收展望覆蓋率 | 28.6%<br>2/7 | **85.7%**<br>6/7 |
 | 角色未知句數 | 100 | **43** |
 
 ## Validation
