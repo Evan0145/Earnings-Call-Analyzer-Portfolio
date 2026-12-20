@@ -66,7 +66,7 @@ function setupListening(){
   !listeningClips.every(clip=>clip?.audio&&typeof clip.text==='string'&&clip.seconds>0&&Array.isArray(clip.levels))){
   document.querySelector('.waveStage').hidden=true
   document.querySelector('.quoteBox').hidden=true
-  byId('listenHint').textContent='試聽音檔未載入。請確認 clips.js 與網頁在同一個資料夾，或直接觀看下方影片。'
+  byId('listenHint').textContent='試聽音檔未載入。請重新整理，或直接觀看下方影片。'
   return
  }
  waveButtons.forEach((btn,i)=>{
@@ -105,7 +105,7 @@ const videoStatus=byId('videoStatus')
 const movie=video.src
 let buffering=null, action=0
 function unavailable(){
- videoStatus.textContent='影片無法載入，請確認 tour.mp4 與網頁在同一個資料夾，再按重試。'
+ videoStatus.textContent='影片無法載入，請檢查網路連線後重試。'
  setVideoButton('重試播放')
 }
 function metadata(){
